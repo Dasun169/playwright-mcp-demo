@@ -1,5 +1,5 @@
-import { test, expect } from '../src/fixtures/base';
-import users from './data/users.json';
+import { test, expect } from '../../src/fixtures/base';
+import users from '../data/auth/users.json';
 
 test.describe('SauceDemo login', () => {
   test('standard_user successfully logs in @smoke @critical', async ({ page, loginPage, inventoryPage }) => {

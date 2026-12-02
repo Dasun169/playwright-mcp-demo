@@ -1,6 +1,6 @@
 import { Page } from '@playwright/test';
-import { BasePage } from './BasePage';
-import { InventoryPage } from './InventoryPage';
+import { BasePage } from '../BasePage';
+import { InventoryPage } from '../inventory/InventoryPage';
 
 interface LoginCredentials {
   username: string;

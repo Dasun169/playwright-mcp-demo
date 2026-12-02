@@ -1,5 +1,5 @@
 import { Page } from '@playwright/test';
-import { BasePage } from './BasePage';
+import { BasePage } from '../BasePage';
 
 export class InventoryPage extends BasePage {
   readonly title = this.page.getByText('Products', { exact: true });

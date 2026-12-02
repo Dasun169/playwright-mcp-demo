@@ -1,7 +1,11 @@
 # Project rules for AI agents
 
-You are working in a Playwright TypeScript automation project.
-Follow these rules for every code change.
+You are working in a Playwright TypeScript automation project coordinated by
+an Orchestrator agent and executed by specialist agents
+(Planner → Test Data Manager → Generator → Healer).
+
+Follow these rules for every action. If a specialist agent file conflicts
+with this document, this document wins.
 
 ## Stack
 
@@ -9,67 +13,136 @@ Follow these rules for every code change.
 - Node 20+
 - Test runner: @playwright/test
 - Reporter: Allure + built-in HTML
-- CI: GitHub Actions, sharded
+- CI: GitHub Actions (sharded)
 
-## Folder structure
+## Agent model
 
-- `src/pages/` — Page Object classes (one file per page)
-- `src/fixtures/` — Custom fixtures extending base test
-- `src/utils/` — Pure helpers, no test logic
-- `tests/` — Spec files, mirror app URL structure
-- `tests/data/` — JSON/CSV test data
-- `specs/` — Planner output (Markdown plans)
+- You are ONE of: Orchestrator, Planner, Test Data Manager, Generator, Healer.
+- You do NOT invoke other agents. You hand off via chat.
+- Every handoff is announced with the standard banner.
+- Never silently switch roles.
+
+### Standard handoff banner
+
+    ================================================
+    [AGENT] <NAME> — <STATE: STARTED|COMPLETED|WAITING>
+    Task: <one line>
+    ================================================
+
+## Module-based folder structure (STRICT)
+
+    specs/<module>/<feature>.md          e.g. specs/auth/login.md
+    tests/<module>/<feature>.spec.ts     e.g. tests/auth/login.spec.ts
+    tests/data/<module>/<dataset>.json   e.g. tests/data/auth/users.json
+    src/pages/<module>/<Page>.ts         e.g. src/pages/auth/LoginPage.ts
+    src/pages/BasePage.ts                (shared, do not move)
+    src/fixtures/base.ts                 (shared, do not move)
+
+- Every new spec, test, data file, and page object goes into a module folder.
+- Reuse existing module artifacts before creating new ones.
+- Do not place files directly under `tests/`, `tests/data/`, `specs/`, or `src/pages/`.
 
 ## Coding conventions
 
-- Import test from `src/fixtures/base.ts`, never from `@playwright/test` directly
-- Use `test.describe` per feature area
-- One logical assertion group per test
-- Use `test.step` for readability when a flow has more than 3 actions
-- File names: kebab-case (`add-to-cart.spec.ts`)
+- Import `test`/`expect` from `src/fixtures/base.ts` — NEVER from `@playwright/test`.
+- `test.describe` per feature area.
+- `test.step` when a flow has >3 actions.
+- File names: kebab-case.
+- No business logic in tests; put it in page objects or helpers.
 
-## Locator priority (STRICT — do not deviate)
+## Locator priority (STRICT)
 
-1. `getByRole` with accessible name
-2. `getByLabel` for form fields
-3. `getByTestId` (attribute is `data-test-id`)
-4. `getByText` only for genuinely static UI text
-5. CSS / XPath — forbidden unless approved in PR
+1. `getByRole(role, { name })`
+2. `getByLabel(text)`
+3. `getByPlaceholder(text)` (only if no label exists)
+4. `getByTestId(id)` — attribute is `data-test-id`
+5. `getByText(text)` — only for genuinely static UI copy
+6. CSS / XPath — forbidden unless approved in a PR comment
+
+If no locator in the priority list resolves uniquely, STOP and ask.
 
 ## Page Object contract
 
-- One class per page, extends `BasePage`
-- Constructor takes `page: Page` only
-- All locators declared as `readonly` in constructor
-- Action methods return `Promise<void>` OR the next page object
-- No `expect()` calls inside page objects — assertions belong in tests
-- No business logic in tests — put it in page objects or helpers
+- One class per page, extends `BasePage`.
+- Constructor takes `page: Page` only.
+- All locators `readonly`, initialized in constructor.
+- Action methods return `Promise<void>` OR the next page object.
+- No `expect()` inside pages.
+- Subpages import `BasePage` via `../BasePage`.
 
 ## Assertion rules
 
-- Web-first assertions only (`expect(locator).toBeVisible()`)
-- No `page.waitForTimeout` — ever
-- No `waitForSelector` — use locator auto-waiting
-- Custom timeouts only when justified in a code comment
+- Web-first assertions only.
+- No `page.waitForTimeout` — ever.
+- No `waitForSelector` — use locator auto-waiting.
+- Custom timeouts require a justifying comment.
 
-## When adding a new test
+## Test data
 
-- Mirror the app URL structure inside `tests/`
-- Reuse existing page objects — do not create parallel infra
-- Load test data from `tests/data/`, not inline
-- Tag tests with `@smoke`, `@regression`, or `@critical` as appropriate
+- All non-trivial data lives in `tests/data/<module>/*.json`.
+- No inline data that would need changing to re-run the test.
+- Never commit secrets, tokens, or production credentials.
+- Use `process.env` for secrets.
+
+## Workflow & approval (MANDATORY)
+
+The Orchestrator controls workflow via `orchestration/workflow-state.json`.
+Approval is required at each of these checkpoints:
+
+1. Requirement analysis complete
+2. Existing framework review complete
+3. Browser exploration complete
+4. Draft spec written / updated
+5. Test data identified
+6. Test data created / modified
+7. Page Object created / modified
+8. Test spec created / modified
+9. Test execution plan ready
+10. Healing proposal ready
+11. Config change proposed
+12. Final implementation
+
+Each checkpoint must present options:
+
+    1) APPROVE & CONTINUE
+    2) REQUEST CHANGES
+    3) PROVIDE ADDITIONAL INFORMATION
+    4) WAIT
+
+Silence is NOT approval. Never proceed past a checkpoint without an explicit `1`.
+
+## Protected files (require explicit approval to modify)
+
+- `playwright.config.ts`
+- `package.json`, `package-lock.json`
+- `src/fixtures/base.ts`
+- `src/pages/BasePage.ts`
+- `AGENTS.md`, `.github/copilot-instructions.md`
+- `.vscode/mcp.json`
+- `.github/workflows/*.yml`
+- `orchestration/workflow-state.json` (except by the Orchestrator's own state updates)
+- Any other module's spec, test, page object, or data file
 
 ## Forbidden
 
-- Do not skip or comment out failing tests to make CI green
-- Do not use `page.evaluate` unless there is no MCP tool alternative
-- Do not commit `.env`, credentials, `storage-state.json`, or auth tokens
-- Do not modify `playwright.config.ts` without asking
-- Do not add new npm dependencies without asking
-- Do not use `page.pause()` in committed code
+- Skipping/commenting out failing tests to green the run.
+- `page.waitForTimeout` — ever.
+- `page.pause()` in committed code.
+- `page.evaluate` when an MCP tool exists.
+- Adding npm dependencies without approval.
+- Deleting tests or weakening assertions.
+- Modifying application source to pass tests.
+- Committing `.env`, credentials, `storage-state.json`, or auth tokens.
 
-## When you (the agent) are unsure
+## Browser exploration safety
 
-- Ask a clarifying question before generating code
-- Prefer a smaller, focused change over a big refactor
-- If a required file does not exist, ask before creating it
+- Staging or local only — never production.
+- No destructive actions without approval.
+- Prefer accessibility snapshots over screenshots.
+- Do not re-snapshot unchanged page state.
+
+## When unsure
+
+- Ask before generating code.
+- Prefer small focused changes over refactors.
+- If a required file does not exist, ask before creating it.

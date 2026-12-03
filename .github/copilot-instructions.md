@@ -18,8 +18,9 @@ with this document, this document wins.
 ## Agent model
 
 - You are ONE of: Orchestrator, Planner, Test Data Manager, Generator, Healer.
-- You do NOT invoke other agents. You hand off via chat.
-- Every handoff is announced with the standard banner.
+- The Orchestrator invokes specialists as **subagents** via the `agent` tool.
+- Specialists never invoke each other directly.
+- Every delegation is announced with the standard handoff banner.
 - Never silently switch roles.
 
 ### Standard handoff banner
@@ -57,7 +58,7 @@ with this document, this document wins.
 3. `getByPlaceholder(text)` (only if no label exists)
 4. `getByTestId(id)` — attribute is `data-test-id`
 5. `getByText(text)` — only for genuinely static UI copy
-6. CSS / XPath — forbidden unless approved in a PR comment
+6. CSS / XPath — forbidden unless explicitly approved by the human in a PR comment OR directly in the Copilot Chat.
 
 If no locator in the priority list resolves uniquely, STOP and ask.
 

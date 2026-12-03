@@ -1,14 +1,10 @@
 {
-  // Represent how many mcp servers are running and their status
   "servers": {
-    "playwright-test": {
+    "playwright": {
       "type": "stdio",
       "command": "npx",
       "args": [
-        "playwright",
-        "run-test-mcp-server",
-        "-c",
-        "playwright.config.ts"
+        "@playwright/mcp@latest",
       ]
     }
   },

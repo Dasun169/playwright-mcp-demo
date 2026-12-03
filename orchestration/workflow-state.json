@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "activeWorkflowId": "inventory-product-filter-20261203-001",
+  "workflows": [
+    {
+      "workflowId": "inventory-product-filter-20261203-001",
+      "module": "inventory",
+      "task": "Test all four options in the dashboard product filter dropdown.",
+      "validationRequirements": {
+        "nameSort": "For both name-sort options, validate the exact ordered sequence of full product names.",
+        "priceSort": "For both price-sort options, validate the displayed product prices themselves in numeric ascending or descending order, respectively. Keep exact product-name-to-price observations to identify each value; do not infer price-sort correctness from product names alone.",
+        "equalPrices": "The two products priced $15.99 were observed in the same relative order in both directions; do not assert a general tie-breaking rule unless explicitly specified."
+      },
+      "currentAgent": "Orchestrator",
+      "previousAgent": "playwright-test-generator",
+      "stage": "TEST_APPROVAL",
+      "status": "WAITING_FOR_APPROVAL",
+      "lastUpdatedAt": "2026-12-03",
+      "approvalHistory": [
+        {
+          "stage": "REQUIREMENT_ANALYSIS",
+          "decision": "APPROVED",
+          "approvedAt": "2026-12-03"
+        },
+        {
+          "stage": "FRAMEWORK_REVIEW",
+          "decision": "APPROVED",
+          "approvedAt": "2026-12-03"
+        },
+        {
+          "stage": "BROWSER_EXPLORATION",
+          "decision": "APPROVED",
+          "approvedAt": "2026-12-03"
+        },
+        {
+          "stage": "SPEC_APPROVAL",
+          "decision": "APPROVED",
+          "approvedAt": "2026-12-03"
+        },
+        {
+          "stage": "TEST_DATA_APPROVAL",
+          "decision": "APPROVED",
+          "approvedAt": "2026-12-03"
+        },
+        {
+          "stage": "TEST_DATA_JSON_APPROVAL",
+          "decision": "APPROVED",
+          "approvedAt": "2026-12-03"
+        },
+        {
+          "stage": "TEST_DATA_CREATION",
+          "decision": "APPROVED",
+          "approvedAt": "2026-12-03"
+        },
+        {
+          "stage": "PAGE_OBJECT_REVIEW",
+          "decision": "APPROVED",
+          "approvedAt": "2026-12-03",
+          "notes": "User approved .inventory_item in Copilot Chat under the current locator exception rule."
+        },
+        {
+          "stage": "PAGE_OBJECT_APPROVAL",
+          "decision": "APPROVED",
+          "approvedAt": "2026-12-03"
+        }
+      ],
+      "frameworkReview": {
+        "specs": [],
+        "tests": [],
+        "data": [],
+        "pageObjects": ["src/pages/inventory/InventoryPage.ts"],
+        "requestedChanges": "Create the missing inventory feature spec, test data if required, and test under their prescribed module paths, following the framework rules and workflow approval gates."
+      },
+      "browserExploration": {
+        "scope": "Inventory dashboard product filter dropdown; all four options",
+        "status": "COMPLETED",
+        "previousBlocker": "Planner browser tool returned: Must setup test before interacting with the page.",
+        "resumeInstruction": "Use the standard Playwright MCP browser directly; no seed file is needed to establish the browser session.",
+        "requestedRevision": "Validate name sorts against exact product-name sequences. Validate price sorts against exact displayed price values mapped to exact product names in the resulting order.",
+        "revisionApplied": "Price-sort validation is explicitly based on the displayed product prices in numeric ascending/descending order, with exact product names used to associate each displayed price.",
+        "result": "Planner re-verified all four SauceDemo Sort products options using the standard Playwright MCP browser. Selected values and all six displayed products were confirmed. Name sorts were validated by exact product-name sequence; price sorts by exact displayed price mapped to product name. Two 401 Unauthorized responses from the Backtrace event-submission endpoint were observed earlier; sorting still worked.",
+        "verifiedOptions": [
+          {
+            "label": "Name (A to Z)",
+            "productOrder": [
+              "Sauce Labs Backpack",
+              "Sauce Labs Bike Light",
+              "Sauce Labs Bolt T-Shirt",
+              "Sauce Labs Fleece Jacket",
+              "Sauce Labs Onesie",
+              "Test.allTheThings() T-Shirt (Red)"
+            ]
+          },
+          {
+            "label": "Name (Z to A)",
+            "productOrder": [
+              "Test.allTheThings() T-Shirt (Red)",
+              "Sauce Labs Onesie",
+              "Sauce Labs Fleece Jacket",
+              "Sauce Labs Bolt T-Shirt",
+              "Sauce Labs Bike Light",
+              "Sauce Labs Backpack"
+            ]
+          },
+          {
+            "label": "Price (low to high)",
+            "products": [
+              { "name": "Sauce Labs Onesie", "price": "$7.99" },
+              { "name": "Sauce Labs Bike Light", "price": "$9.99" },
+              { "name": "Sauce Labs Bolt T-Shirt", "price": "$15.99" },
+              { "name": "Test.allTheThings() T-Shirt (Red)", "price": "$15.99" },
+              { "name": "Sauce Labs Backpack", "price": "$29.99" },
+              { "name": "Sauce Labs Fleece Jacket", "price": "$49.99" }
+            ]
+          },
+          {
+            "label": "Price (high to low)",
+            "products": [
+              { "name": "Sauce Labs Fleece Jacket", "price": "$49.99" },
+              { "name": "Sauce Labs Backpack", "price": "$29.99" },
+              { "name": "Sauce Labs Bolt T-Shirt", "price": "$15.99" },
+              { "name": "Test.allTheThings() T-Shirt (Red)", "price": "$15.99" },
+              { "name": "Sauce Labs Bike Light", "price": "$9.99" },
+              { "name": "Sauce Labs Onesie", "price": "$7.99" }
+            ]
+          }
+        ],
+        "uncertainties": [
+          "The two $15.99 shirts retained the same relative order in both price sorts; broader tie-breaking behavior is not established."
+        ],
+        "filesModified": []
+      },
+      "specDraft": {
+        "target": "specs/inventory/product-filter.md",
+        "status": "APPROVED",
+        "requirements": "Cover all four Sort products options. Assert exact full product-name order for name sorts and numeric ordering of displayed prices for price sorts, with exact product-price mapping and no unsupported tie-break assertion."
+      },
+      "testDataIdentification": {
+        "status": "COMPLETED",
+        "target": "tests/data/inventory/product-catalog.json",
+        "required": true,
+        "missingValues": [],
+        "result": "One reusable catalog dataset is required by the approved spec. All six product names and prices are available in the approved spec and workflow state; no inventory data file exists."
+      },
+      "specMetadataSync": {
+        "status": "COMPLETED",
+        "issue": "The approved spec still labels its status and approval-history row as pending."
+      },
+      "testDataApproval": {
+        "status": "APPROVED",
+        "target": "tests/data/inventory/product-catalog.json",
+        "dataId": "inventory-product-catalog",
+        "reason": "The approved scenarios require the six exact product names and prices as reusable module test data.",
+        "missingValues": []
+      },
+      "testDataCreation": {
+        "status": "COMPLETED",
+        "target": "tests/data/inventory/product-catalog.json",
+        "approvalForFinalJson": "APPROVED",
+        "proposal": "Presented by Test Data Manager; exact JSON approval required before writing.",
+        "result": "Created approved catalog JSON; contents visually inspected against approved proposal. No parser was available in the agent tool session."
+      },
+      "pageObjectReview": {
+        "status": "COMPLETED",
+        "pageObject": "src/pages/inventory/InventoryPage.ts",
+        "observation": "Current page object has no product-sort dropdown locator or product name/price read methods.",
+        "initialProposal": "Add an accessible combobox locator and a method to select a sort option; expose displayed product name-price pairs.",
+        "locatorQuestion": "Live accessibility snapshot exposes product wrappers as generic, without semantic group/listitem/article roles.",
+        "proposal": "Add sortDropdown using getByRole('combobox', { name: 'Sort products' }), selectSort(option), and readProducts() returning exact name-price pairs. Scoping each pair requires CSS selector .inventory_item; CSS/XPath usage requires explicit project approval.",
+        "approvedSelector": ".inventory_item",
+        "approvalSource": "User approval in Copilot Chat; current AGENTS.md permits direct chat approval.",
+        "filesModified": ["src/pages/inventory/InventoryPage.ts"],
+        "result": "Added typed sort selection and readVisibleProducts() returning exact product names paired with numeric displayed prices. Used only the approved .inventory_item CSS scope and semantic/text locators inside each card. Existing page members preserved.",
+        "validation": "Generator ran git diff --check successfully. TypeScript validation unavailable because tsc is not installed and package.json has no TypeScript validation script."
+      },
+      "pageObjectApproval": {
+        "status": "APPROVED",
+        "file": "src/pages/inventory/InventoryPage.ts"
+      },
+      "testGeneration": {
+        "status": "COMPLETED",
+        "target": "tests/inventory/product-filter.spec.ts",
+        "requirements": "Four tests: exact full-name arrays for name sorts; numeric ascending/descending price arrays plus product-name-to-price mapping for price sorts; do not assert relative order between equal-price products.",
+        "reviewIssue": "Resolved: each test now authenticates through loginPage using existing tests/data/auth/user.json.",
+        "result": "Generated four @regression tests using the approved catalog and InventoryPage methods. Price tests compare numeric price order separately from order-independent name-to-price mappings.",
+        "validation": "Generator ran git diff --check successfully after adding authentication and test.step grouping. Test execution is pending approval."
+      },
+      "testApproval": {
+        "status": "WAITING_FOR_APPROVAL",
+        "file": "tests/inventory/product-filter.spec.ts"
+      }
+    }
+  ]
+}

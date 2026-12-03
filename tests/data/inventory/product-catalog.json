@@ -1,0 +1,33 @@
+{
+  "products": [
+    { "name": "Sauce Labs Backpack", "price": 29.99 },
+    { "name": "Sauce Labs Bike Light", "price": 9.99 },
+    { "name": "Sauce Labs Bolt T-Shirt", "price": 15.99 },
+    { "name": "Sauce Labs Fleece Jacket", "price": 49.99 },
+    { "name": "Sauce Labs Onesie", "price": 7.99 },
+    { "name": "Test.allTheThings() T-Shirt (Red)", "price": 15.99 }
+  ],
+  "nameSort": {
+    "ascending": ["Sauce Labs Backpack", "Sauce Labs Bike Light", "Sauce Labs Bolt T-Shirt", "Sauce Labs Fleece Jacket", "Sauce Labs Onesie", "Test.allTheThings() T-Shirt (Red)"],
+    "descending": ["Test.allTheThings() T-Shirt (Red)", "Sauce Labs Onesie", "Sauce Labs Fleece Jacket", "Sauce Labs Bolt T-Shirt", "Sauce Labs Bike Light", "Sauce Labs Backpack"]
+  },
+  "priceSort": {
+    "ascending": [
+      { "name": "Sauce Labs Onesie", "price": 7.99 },
+      { "name": "Sauce Labs Bike Light", "price": 9.99 },
+      { "name": "Sauce Labs Bolt T-Shirt", "price": 15.99 },
+      { "name": "Test.allTheThings() T-Shirt (Red)", "price": 15.99 },
+      { "name": "Sauce Labs Backpack", "price": 29.99 },
+      { "name": "Sauce Labs Fleece Jacket", "price": 49.99 }
+    ],
+    "descending": [
+      { "name": "Sauce Labs Fleece Jacket", "price": 49.99 },
+      { "name": "Sauce Labs Backpack", "price": 29.99 },
+      { "name": "Sauce Labs Bolt T-Shirt", "price": 15.99 },
+      { "name": "Test.allTheThings() T-Shirt (Red)", "price": 15.99 },
+      { "name": "Sauce Labs Bike Light", "price": 9.99 },
+      { "name": "Sauce Labs Onesie", "price": 7.99 }
+    ],
+    "equalPriceNote": "The two products priced 15.99 appeared in this same relative order in both observations. This records the observed order only; it does not assert a general tie-breaking rule."
+  }
+}

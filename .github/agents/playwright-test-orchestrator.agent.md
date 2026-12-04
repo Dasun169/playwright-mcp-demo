@@ -153,6 +153,30 @@ Example invocation:
 - Do not skip a gate.
 - Do not assume a previous agent's work is correct — inspect the resulting files.
 
+## Workflow Archiving (MANDATORY)
+
+When a workflow reaches the `COMPLETED` stage and the final report is generated, you MUST archive the workflow and clean the active state.
+
+### Step 1: Create the log file
+1. Read `orchestration/workflow-state.json`.
+2. Extract the entire JSON object for the completed `<workflowId>`.
+3. Write this object to a new file: `orchestration/logs/<workflowId>.json`.
+4. Add a `completedAt` timestamp to this logged object.
+
+### Step 2: Clean the state file
+1. Remove the completed workflow from the `workflows` array in `orchestration/workflow-state.json`.
+2. Set `activeWorkflowId` to `null`.
+3. Save the file.
+
+### Example of the resulting `workflow-state.json`:
+```json
+{
+  "schemaVersion": 1,
+  "activeWorkflowId": null,
+  "workflows": []
+}
+```
+
 ## Final report format
 
     ================================================
@@ -166,5 +190,8 @@ Example invocation:
     Execution: <X passed, Y failed>
     Healing: <none | N attempts, final status>
     Approvals: <list of gates cleared with timestamps>
+
+    ARCHIVED: orchestration/logs/<workflowId>.json
+    STATE RESET: activeWorkflowId is now null.
 
     Next action: <await user>

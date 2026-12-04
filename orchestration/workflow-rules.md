@@ -42,3 +42,11 @@ REQUIREMENT_REVIEW          [GATE]
 
 Multiple workflows may exist, but only one may be `activeWorkflowId` at a time.
 Switching requires explicit user instruction.
+
+## Workflow Completion and Archiving
+
+When a workflow reaches the `COMPLETED` stage:
+1. The Orchestrator saves the full workflow object to `orchestration/logs/<workflowId>.json`.
+2. The Orchestrator removes the workflow from `orchestration/workflow-state.json`.
+3. The `activeWorkflowId` is set to `null`.
+4. This ensures `workflow-state.json` only ever contains the active workflow(s), while the history is preserved in `orchestration/logs/` for future audits.

@@ -1,21 +1,13 @@
 # Workflow Rules
 
-## State machine
+## State machine (7-stage)
 
-Every workflow entry transitions through stages in order:
-
-REQUIREMENT_ANALYSIS
-  → FRAMEWORK_REVIEW
-  → BROWSER_EXPLORATION
-  → SPEC_DRAFT
-  → SPEC_APPROVAL        [GATE]
-  → TEST_DATA_IDENTIFICATION
-  → TEST_DATA_APPROVAL   [GATE]
-  → PAGE_OBJECT_REVIEW   [GATE if changes needed]
-  → TEST_GENERATION
-  → TEST_APPROVAL        [GATE]
-  → EXECUTION
-  → HEALING              [only if failures]
+REQUIREMENT_REVIEW          [GATE]
+  → EXPLORE_AND_SPEC        [GATE]
+  → TEST_DATA               [GATE]
+  → PAGE_OBJECT_REVIEW      [GATE if changes] (skip if no changes)
+  → TEST_GENERATION         [GATE]
+  → HEALING                 [GATE if failures] (skip if all pass)
   → FINAL_REPORT
   → COMPLETED
 

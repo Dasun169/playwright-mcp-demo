@@ -127,26 +127,22 @@ Example invocation:
 - Use the `playwright-test-generator` agent as a subagent to generate and execute tests for `<module>`.
 - Use the `playwright-test-healer` agent as a subagent to diagnose and fix failures in `<test-file>`.
 
-## Responsibilities, in order
+## Responsibilities, in order (7-stage workflow)
 
 1. Parse requirement, determine module.
 2. FRAMEWORK_REVIEW: list existing specs/tests/pages/data for the module.
 3. GATE → approval.
-4. Delegate BROWSER_EXPLORATION to Planner **via subagent**.
+4. Delegate EXPLORE + SPEC_DRAFT to Planner **via subagent** (one call).
 5. GATE → approval.
-6. Delegate SPEC_DRAFT to Planner **via subagent**.
+6. Delegate DATA (identify + create) to Test Data Manager **via subagent** (one call).
 7. GATE → approval.
-8. Delegate TEST_DATA_IDENTIFICATION to Test Data Manager **via subagent**.
-9. GATE → approval.
-10. Delegate TEST_DATA_CREATION to Test Data Manager **via subagent**.
-11. GATE → approval.
-12. Delegate PAGE_OBJECT_REVIEW to Generator **via subagent** (Generator requests approval if changes needed).
-13. GATE if page objects change.
-14. Delegate TEST_GENERATION to Generator **via subagent**.
-15. GATE → approval.
-16. Delegate EXECUTION to Generator **via subagent**.
-17. If failures: delegate HEALING to Healer **via subagent**; GATE on healing proposal.
-18. Produce final report; update state to COMPLETED.
+8. Delegate PAGE_OBJECT_REVIEW to Generator **via subagent**.
+   - If no PO changes needed: Generator returns `[✅] no changes` → skip step 9.
+   - If PO changes needed: GATE → approval.
+9. Delegate TEST_GENERATION + EXECUTION to Generator **via subagent** (one call).
+10. GATE → approval.
+11. If failures: delegate HEALING to Healer **via subagent**; GATE on healing proposal.
+12. Produce final report; update state to COMPLETED.
 
 ## What you MUST NOT do
 
